@@ -42,7 +42,9 @@ def get_access_token(doc: str):
     url = get_api_url(company_abbr, base_url="/connect/token")
 
     client_id = company_doc.custom_client_id
-    client_secret = company_doc.custom_client_secret
+    client_secret = company_doc.get_password(
+        "custom_client_secret_encrypted", raise_exception=False
+    )
     payload = {
         "client_id": client_id,
         "client_secret": client_secret,
